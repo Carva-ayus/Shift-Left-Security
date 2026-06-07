@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio Interactivo: SQL Injection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Shift Left</a>
+      <ul class="nav-menu">
+        <li><a href="concepto.html">Concepto</a></li>
+        <li><a href="problema.html">Problema</a></li>
+        <li><a href="sprints.html">Sprints</a></li>
+        <li><a href="laboratorio.html" class="active">Laboratorio</a></li>
+        <li><a href="analisis.html">Soluciones</a></li>
+        <li><a href="referencias.html">Referencias</a></li>
+        <li><a href="sobre-nosotros.html">Autores</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── CONTENIDO ─────────────────────────── -->
+  <main class="container">
+    <article class="post">
+      <header class="post-header">
+        <h1>Laboratorio Interactivo</h1>
+        <p class="post-intro">
+          Simulador paso a paso de un ataque SQL Injection. Ingresa diferentes valores y observa 
+          cómo se construye la consulta SQL y qué datos se exponen.
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
+          Basado en vectores de ataque documentados en <cite>OWASP Top 10 2021 - A03:2021 Injection</cite> 
+          y <cite>CWE-89: SQL Injection (MITRE)</cite>.
+        </p>
+      </header>
+
+      <section class="post-content">
+        
+        <h2>Sistema Simulado: Consulta de Notas</h2>
+        <p>
+          Un estudiante intenta consultar sus notas ingresando su ID. El servidor concatena 
+          este valor directamente en la consulta SQL sin validar.
+        </p>
+
+        <!-- ── LABORATORIO INTERACTIVO ─────────────────────────── -->
+        <div class="lab-container">
+          <div class="lab-input">
+            <label for="student-input">Ingresa ID de Estudiante:</label>
+            <input 
+              type="text" 
+              id="student-input" 
+              placeholder="Ej: 1" 
+              value="1"
+            />
+            <button id="query-btn" class="btn-primary">Ejecutar Consulta</button>
+            <button id="reset-btn" class="btn-secondary">Limpiar</button>
+          </div>
+
+          <div class="lab-output">
+            <h3>Consulta SQL Construida:</h3>
+            <pre id="sql-output" class="code-block">SELECT * FROM notas WHERE estudiante=1</pre>
+          </div>
+
+          <div class="lab-result">
+            <h3>Resultado:</h3>
+            <div id="result-container" class="result-box">
+              <p>Ingresa un ID y haz clic en "Ejecutar Consulta"</p>
+            </div>
+          </div>
+
+          <div class="lab-hints">
+            <h3>Intenta Estos Payloads:</h3>
+            <ul>
+              <li><code>1 OR 1=1</code> — Ver todos los registros</li>
+              <li><code>1 UNION SELECT id,nombre,nota FROM notas--</code> — Extraer todos los datos</li>
+              <li><code>1; DROP TABLE notas--</code> — Simular eliminación</li>
+              <li><code>999</code> — Comportamiento normal</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>¿Qué Observas?</h2>
+        <p>
+          Este laboratorio demuestra que:
+        </p>
+        <ol>
+          <li><strong>Sin validación:</strong> Cualquier entrada es aceptada como código SQL</li>
+          <li><strong>Concatenación directa:</strong> El atacante controla la lógica del query</li>
+          <li><strong>Exposición de datos:</strong> El resultado expone información sensible</li>
+          <li><strong>Control total:</strong> El atacante puede modificar, eliminar o exfiltrar datos</li>
+        </ol>
+
+        <h2>Cómo Se Evita</h2>
+        <p>
+          Las siguientes lecciones muestran cómo el código correcto previene este ataque.
+        </p>
+
+        <h2>Próximo Paso</h2>
+        <p>
+          Ahora que has visto el ataque en acción, veamos cómo prevenirlo. 
+          <a href="analisis.html">Ve a Análisis y Soluciones →</a>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <!-- ── NAVEGACIÓN ENTRE POSTS ─────────────────────────── -->
+  <nav class="post-nav">
+    <div class="container">
+      <a href="sprints.html" class="nav-link-back">← Anterior: Sprints</a>
+      <a href="analisis.html" class="nav-link-next">Siguiente: Soluciones →</a>
+    </div>
+  </nav>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Grupo 5 · Seguridad en el Desarrollo de Software</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

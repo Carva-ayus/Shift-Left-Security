@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análisis y Soluciones: Previniendo SQL Injection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Shift Left</a>
+      <ul class="nav-menu">
+        <li><a href="concepto.html">Concepto</a></li>
+        <li><a href="problema.html">Problema</a></li>
+        <li><a href="sprints.html">Sprints</a></li>
+        <li><a href="laboratorio.html">Laboratorio</a></li>
+        <li><a href="analisis.html" class="active">Soluciones</a></li>
+        <li><a href="referencias.html">Referencias</a></li>
+        <li><a href="sobre-nosotros.html">Autores</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── CONTENIDO ─────────────────────────── -->
+  <main class="container">
+    <article class="post">
+      <header class="post-header">
+        <h1>Análisis y Soluciones</h1>
+        <p class="post-intro">
+          Cómo prevenir SQL Injection mediante validación de entrada, prepared statements 
+          y mejores prácticas de desarrollo seguro.
+        </p>
+      </header>
+
+      <section class="post-content">
+        
+        <h2>Solución 1: Prepared Statements (La Mejor Opción)</h2>
+        <p>
+          Los Prepared Statements separan claramente el código SQL de los datos. 
+          La base de datos sabe exactamente dónde comienza y termina cada valor.
+        </p>
+        
+        <h3>Código Seguro:</h3>
+        <pre class="code-block"><span class="keyword">String</span> query = <span class="string">"SELECT * FROM notas WHERE estudiante = ?"</span>;
+PreparedStatement pstmt = db.prepareStatement(query);
+pstmt.setInt(<span class="number">1</span>, studentId);  <span class="success">// Los datos se pasan POR SEPARADO</span>
+
+ResultSet rs = pstmt.executeQuery();
+<span class="comment">// Ahora, aunque el usuario ingrese "1 OR 1=1", 
+// será tratado como el número 1, NO como código SQL</span></pre>
+
+        <div class="solution-benefit">
+          <h4>✓ Ventajas:</h4>
+          <ul>
+            <li>El motor de SQL sabe claramente qué es código y qué es dato</li>
+            <li>Los valores se escapan automáticamente</li>
+            <li>Imposible inyectar código malicioso</li>
+            <li>Funciona en Java, PHP, Python, Node.js, etc.</li>
+          </ul>
+        </div>
+
+        <h2>Solución 2: Validación de Entrada</h2>
+        <p>
+          Valida que el input cumple con lo que esperas. Si esperas un número, verifica que sea número.
+        </p>
+
+        <h3>Código de Validación:</h3>
+        <pre class="code-block"><span class="keyword">String</span> input = request.getParameter(<span class="string">"id"</span>);
+
+<span class="comment">// Validar que sea un número entero positivo</span>
+<span class="keyword">if</span> (!input.matches(<span class="string">"^[0-9]+$"</span>)) {
+    response.sendError(<span class="number">400</span>, <span class="string">"ID inválido"</span>);
+    <span class="keyword">return</span>;
+}
+
+<span class="keyword">int</span> studentId = Integer.parseInt(input);
+<span class="success">// Ahora sabemos que es un número válido</span></pre>
+
+        <div class="solution-benefit">
+          <h4>✓ Ventajas:</h4>
+          <ul>
+            <li>Previene inyecciones de código</li>
+            <li>Detecta intentos de ataque</li>
+            <li>Mejora la calidad de datos</li>
+          </ul>
+        </div>
+
+        <h2>Solución 3: Escapar Caracteres Especiales</h2>
+        <p>
+          Si por alguna razón no puedes usar Prepared Statements, escapa los caracteres peligrosos.
+          Aunque esto <strong>NO es recomendado</strong> como solución principal.
+        </p>
+
+        <pre class="code-block"><span class="keyword">String</span> input = request.getParameter(<span class="string">"name"</span>);
+
+<span class="comment">// Escapar comillas simples</span>
+input = input.replace(<span class="string">"'"</span>, <span class="string">"''"</span>);
+
+<span class="success">// Si el usuario ingresa: O'Brien
+// Se convierte en: O''Brien
+// Ahora es un dato válido, no código</span></pre>
+
+        <h2>Solución 4: Usar ORM (Object-Relational Mapping)</h2>
+        <p>
+          Frameworks como Hibernate, Entity Framework, y Sequelize manejan las consultas de forma segura.
+        </p>
+
+        <pre class="code-block"><span class="comment">// Hibernate (Java)</span>
+Query q = session.createQuery(
+    <span class="string">"FROM Notas WHERE estudiante = :id"</span>
+);
+q.setParameter(<span class="string">":id"</span>, studentId);
+List&lt;Notas&gt; resultados = q.list();
+
+<span class="comment">// Automáticamente seguro contra SQL Injection</span></pre>
+
+        <h2>Principios de Shift Left</h2>
+        <p>
+          Todo esto conecta directamente con Shift Left Security, como se define en 
+          <cite>NIST SP 800-53 - AC-3 (Least Privilege)</cite> y 
+          <cite>NIST SP 800-218 (SSDF)</cite>:
+        </p>
+
+        <div class="principle-box">
+          <h3>1. Diseña con Seguridad</h3>
+          <p>Desde el inicio, elige usar Prepared Statements, no concatenación.</p>
+        </div>
+
+        <div class="principle-box">
+          <h3>2. Valida en Cada Capa</h3>
+          <p>Frontend (UI), Backend (servidor), y Database (motor SQL).</p>
+        </div>
+
+        <div class="principle-box">
+          <h3>3. Automatiza Detectión</h3>
+          <p>Usa SAST tools en el CI/CD para detectar SQL dinámico antes de producción.</p>
+        </div>
+
+        <div class="principle-box">
+          <h3>4. Educar al Equipo</h3>
+          <p>Todos los desarrolladores deben entender vulnerabilidades comunes.</p>
+        </div>
+
+        <h2>Checklist de Seguridad</h2>
+        <ul class="checklist">
+          <li>☐ ¿Se usan Prepared Statements para TODAS las consultas dinámicas?</li>
+          <li>☐ ¿Se valida la entrada en el servidor (no solo en el cliente)?</li>
+          <li>☐ ¿Se escapan caracteres peligrosos en datos mostrados en HTML (XSS)?</li>
+          <li>☐ ¿El usuario de BD tiene permisos mínimos (least privilege)?</li>
+          <li>☐ ¿Se usan herramientas SAST en el pipeline CI/CD?</li>
+          <li>☐ ¿Se registran intentos de ataque para auditoría?</li>
+        </ul>
+
+        <h2>Conclusión</h2>
+        <p>
+          SQL Injection es prevenible. No requiere magia, solo disciplina:
+        </p>
+        <ol>
+          <li><strong>Usa Prepared Statements</strong> — La solución correcta</li>
+          <li><strong>Valida Input</strong> — En defensa en profundidad</li>
+          <li><strong>Aplica Shift Left</strong> — Integra seguridad desde el diseño</li>
+          <li><strong>Automatiza</strong> — Deja que las herramientas detecten problemas</li>
+          <li><strong>Capacita</strong> — Todo el equipo debe entender seguridad</li>
+        </ol>
+        <p style="margin-top: 2rem; font-size: 0.95rem; color: var(--text-secondary);">
+          La seguridad del software no es una competencia opcional. Es una habilidad fundamental 
+          que todo desarrollador moderno debe dominar.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <!-- ── NAVEGACIÓN ENTRE POSTS ─────────────────────────── -->
+  <nav class="post-nav">
+    <div class="container">
+      <a href="laboratorio.html" class="nav-link-back">← Anterior: Laboratorio</a>
+      <a href="index.html" class="nav-link-next">Volver al Inicio →</a>
+    </div>
+  </nav>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Grupo 5 · Seguridad en el Desarrollo de Software</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

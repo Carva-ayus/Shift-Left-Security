@@ -1,0 +1,37 @@
+📸 INSTRUCCIONES PARA GUARDAR LAS IMÁGENES
+===========================================
+
+Para que la página "Sobre Nosotros" funcione correctamente, necesitas guardar 
+las dos imágenes en la carpeta c:\Users\CarvaNic\Downloads\files\
+
+ARCHIVOS NECESARIOS:
+====================
+
+1. luis-mario.png
+   - Foto de Luis Mario Muñoz Peña
+   - La foto de cuerpo completo (con traje negro)
+   - Guarda con este nombre exacto: luis-mario.png
+
+2. dario-javier.png
+   - Foto de Dario Javier Carvajal Reinoso
+   - La foto de headshot (fondo gris)
+   - Guarda con este nombre exacto: dario-javier.png
+
+PASOS A SEGUIR:
+===============
+
+1. Descarga o copia ambas imágenes
+2. Pégalas en la carpeta: c:\Users\CarvaNic\Downloads\files\
+3. Asegúrate que tengan exactamente estos nombres:
+   - luis-mario.png
+   - dario-javier.png
+
+4. Abre sobre-nosotros.html en el navegador
+5. Las fotos con los nombres deberían aparecer automáticamente
+
+NOTA:
+=====
+Si las fotos no aparecen, verifica:
+- Que los nombres sean exactos (incluyendo minúsculas/mayúsculas)
+- Que estén en formato .png
+- Que estén en la carpeta correcta: c:\Users\CarvaNic\Downloads\files\

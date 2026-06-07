@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concepto: Shift Left Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Shift Left</a>
+      <ul class="nav-menu">
+        <li><a href="concepto.html" class="active">Concepto</a></li>
+        <li><a href="problema.html">Problema</a></li>
+        <li><a href="sprints.html">Sprints</a></li>
+        <li><a href="laboratorio.html">Laboratorio</a></li>
+        <li><a href="analisis.html">Soluciones</a></li>
+        <li><a href="referencias.html">Referencias</a></li>
+        <li><a href="sobre-nosotros.html">Autores</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── CONTENIDO ─────────────────────────── -->
+  <main class="container">
+    <article class="post">
+      <header class="post-header">
+        <h1>¿Qué es Shift Left Security?</h1>
+        <p class="post-intro">
+          Desplazar la seguridad hacia la izquierda del ciclo de vida del software significa 
+          encontrar y corregir vulnerabilidades donde cuesta menos hacerlo: en el diseño y el código, 
+          no como un parche al final.
+        </p>
+      </header>
+
+      <section class="post-content">
+        <h2>Definición</h2>
+        <blockquote>
+          "Shift Left Security es la práctica de integrar actividades de seguridad en las fases más tempranas 
+          del SDLC — desde el diseño hasta la codificación — en lugar de abordarlas únicamente en las etapas 
+          de prueba o despliegue."
+          <cite>— OWASP / DevSecOps Manifesto, 2021</cite>
+        </blockquote>
+
+        <blockquote>
+          "Un enfoque que traslada la responsabilidad de seguridad al equipo de desarrollo, haciendo que los 
+          desarrolladores sean los primeros en detectar y corregir vulnerabilidades antes de que el código 
+          llegue a producción."
+          <cite>— NIST SP 800-218 · Secure Software Development Framework (SSDF), 2022</cite>
+        </blockquote>
+
+        <h2>5 Principios Fundamentales</h2>
+        
+        <div class="principle">
+          <h3>1. Seguridad por Diseño</h3>
+          <p>
+            La seguridad no es una característica opcional que se añade después. Debe ser considerada 
+            desde las primeras fases del diseño del sistema, en la arquitectura y en los flujos de datos.
+          </p>
+        </div>
+
+        <div class="principle">
+          <h3>2. Responsabilidad Compartida</h3>
+          <p>
+            Developers, arquitectos, testers y DevOps deben trabajar juntos. No es solo responsabilidad 
+            del equipo de seguridad. Cada uno debe tener conocimientos básicos de seguridad.
+          </p>
+        </div>
+
+        <div class="principle">
+          <h3>3. Automatización de Controles</h3>
+          <p>
+            Las herramientas automatizadas (SAST, DAST, SCA) deben integrarse en el pipeline de CI/CD 
+            para detectar vulnerabilidades lo más temprano posible.
+          </p>
+        </div>
+
+        <div class="principle">
+          <h3>4. Validación en Cada Capa</h3>
+          <p>
+            La validación debe ocurrir en entrada (frontend), en lógica (backend) y en la base de datos. 
+            Nunca confíes en una única capa de seguridad.
+          </p>
+        </div>
+
+        <div class="principle">
+          <h3>5. Mejora Continua</h3>
+          <p>
+            La seguridad no es un destino. Requiere revisiones regulares, análisis de vulnerabilidades 
+            descubiertas, y actualización constante de prácticas.
+          </p>
+        </div>
+
+        <h2>Por Qué es Importante</h2>
+        <p>
+          Según el <strong>Data Breach Investigations Report (DBIR) 2024 de Verizon</strong>, el costo promedio 
+          de una brecha de datos es de <strong>USD 4.45 millones</strong>. Cuando una vulnerabilidad se detecta 
+          en producción, el costo de remediarla es <strong>6-10 veces mayor</strong> que si se hubiera encontrado 
+          durante el desarrollo.
+        </p>
+        <p>
+          El <strong>NIST SP 800-53 AC-3 (Enforcement of Least Privilege)</strong> establece que los sistemas 
+          deben aplicar el principio de mínimo privilegio desde el diseño, no como parche posterior.
+        </p>
+        <p>
+          Shift Left Security busca precisamente eso: encontrar y arreglar problemas cuando todavía 
+          son baratos de solucionar.
+        </p>
+
+        <h2>Próximo Paso</h2>
+        <p>
+          Ahora que entiendes el concepto, veamos cómo ocurren las vulnerabilidades en la práctica. 
+          <a href="problema.html">Analiza SQL Injection →</a>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <!-- ── NAVEGACIÓN ENTRE POSTS ─────────────────────────── -->
+  <nav class="post-nav">
+    <div class="container">
+      <a href="index.html" class="nav-link-back">← Volver al inicio</a>
+      <a href="problema.html" class="nav-link-next">Siguiente: El Problema →</a>
+    </div>
+  </nav>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Grupo 5 · Seguridad en el Desarrollo de Software</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

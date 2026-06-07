@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Referencias y Citas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Shift Left</a>
+      <ul class="nav-menu">
+        <li><a href="concepto.html">Concepto</a></li>
+        <li><a href="problema.html">Problema</a></li>
+        <li><a href="sprints.html">Sprints</a></li>
+        <li><a href="laboratorio.html">Laboratorio</a></li>
+        <li><a href="analisis.html">Soluciones</a></li>
+        <li><a href="referencias.html" class="active">Referencias</a></li>
+        <li><a href="sobre-nosotros.html">Autores</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── CONTENIDO ─────────────────────────── -->
+  <main class="container">
+    <article class="post">
+      <header class="post-header">
+        <h1>Referencias y Citas</h1>
+        <p class="post-intro">
+          Fuentes académicas, estándares de seguridad y estudios que respaldan los conceptos 
+          de Shift Left Security y las prácticas de desarrollo seguro presentadas en este blog.
+        </p>
+      </header>
+
+      <section class="post-content">
+        
+        <h2>Estándares y Marcos de Referencia</h2>
+        
+        <div class="reference-item">
+          <h3>NIST SP 800-218: Secure Software Development Framework (SSDF)</h3>
+          <p>
+            <strong>Fuente:</strong> National Institute of Standards and Technology (NIST), 2022<br/>
+            <strong>URL:</strong> <a href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank">https://csrc.nist.gov/publications/detail/sp/800-218/final</a>
+          </p>
+          <p>
+            Marco desarrollado por NIST que define cuatro grupos de actividades de seguridad 
+            para el desarrollo de software seguro (PO: Preparation the Organization, PS: Performing the Software, 
+            PO: Preparing for the Outcome, PO: Protecting the Software).
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Concepto (Definición de Shift Left Security)
+          </p>
+        </div>
+
+        <div class="reference-item">
+          <h3>NIST SP 800-53 Revision 5: Security and Privacy Controls</h3>
+          <p>
+            <strong>Fuente:</strong> NIST, 2020<br/>
+            <strong>URL:</strong> <a href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final" target="_blank">https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final</a>
+          </p>
+          <p>
+            Control <strong>AC-3: Enforcement of Least Privilege</strong> — Establece que los sistemas 
+            deben aplicar el principio de mínimo privilegio desde el diseño, permitiendo acceso solo a recursos necesarios.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Concepto (Por Qué es Importante), Sprints (Seguridad en Sprints)
+          </p>
+        </div>
+
+        <div class="reference-item">
+          <h3>OWASP Top 10 2021</h3>
+          <p>
+            <strong>Fuente:</strong> Open Web Application Security Project (OWASP), 2021<br/>
+            <strong>URL:</strong> <a href="https://owasp.org/Top10/" target="_blank">https://owasp.org/Top10/</a>
+          </p>
+          <p>
+            Ranking de las 10 vulnerabilidades web más críticas. <strong>A03:2021 - Injection</strong> 
+            es la tercera vulnerabilidad más prevalente, incluyendo SQL Injection, OS Injection, LDAP Injection, etc.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Problema (SQL Injection es A03:2021), Laboratorio (Vectores de ataque)
+          </p>
+        </div>
+
+        <div class="reference-item">
+          <h3>OWASP DevSecOps Manifesto</h3>
+          <p>
+            <strong>Fuente:</strong> OWASP DevSecOps Community, 2021<br/>
+            <strong>URL:</strong> <a href="https://owasp.org/www-project-devsecops-guideline/" target="_blank">https://owasp.org/www-project-devsecops-guideline/</a>
+          </p>
+          <p>
+            Define la práctica de Shift Left Security como la integración de actividades de seguridad 
+            en las fases tempranas del SDLC, desde el diseño hasta la codificación.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Concepto (Primera definición de Shift Left Security)
+          </p>
+        </div>
+
+        <h2>Estudios y Reportes de Industria</h2>
+
+        <div class="reference-item">
+          <h3>Data Breach Investigations Report (DBIR) 2024</h3>
+          <p>
+            <strong>Fuente:</strong> Verizon Business, 2024<br/>
+            <strong>URL:</strong> <a href="https://www.verizon.com/business/resources/reports/dbir/" target="_blank">https://www.verizon.com/business/resources/reports/dbir/</a>
+          </p>
+          <p>
+            Estudio anual que analiza miles de brechas de datos. Reporta que el costo promedio de una brecha 
+            es de <strong>USD 4.45 millones</strong> en 2024. Las vulnerabilidades detectadas en producción 
+            son <strong>6-10 veces más costosas</strong> de remediar que durante el desarrollo.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Concepto (Impacto económico de vulnerabilidades)
+          </p>
+        </div>
+
+        <h2>Referencias Técnicas y Estándares de Codificación</h2>
+
+        <div class="reference-item">
+          <h3>CWE-89: SQL Injection</h3>
+          <p>
+            <strong>Fuente:</strong> MITRE Common Weakness Enumeration (CWE)<br/>
+            <strong>URL:</strong> <a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">https://cwe.mitre.org/data/definitions/89.html</a>
+          </p>
+          <p>
+            Descripción técnica de la debilidad CWE-89, que abarca vulnerabilidades de SQL Injection. 
+            Incluye vectores de ataque, impacto y contramedidas recomendadas.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Laboratorio (Base técnica para vectores de ataque)
+          </p>
+        </div>
+
+        <div class="reference-item">
+          <h3>OWASP Cheat Sheet: SQL Injection Prevention</h3>
+          <p>
+            <strong>Fuente:</strong> OWASP Foundation<br/>
+            <strong>URL:</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank">OWASP SQL Injection Prevention Cheat Sheet</a>
+          </p>
+          <p>
+            Guía práctica de prevención de SQL Injection con ejemplos en múltiples lenguajes de programación, 
+            incluyendo prepared statements, validación de entrada, y mejores prácticas.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Análisis y Soluciones (Código seguro y prácticas)
+          </p>
+        </div>
+
+        <div class="reference-item">
+          <h3>OWASP Testing Guide v4</h3>
+          <p>
+            <strong>Fuente:</strong> OWASP, 2021<br/>
+            <strong>URL:</strong> <a href="https://owasp.org/www-project-web-security-testing-guide/v41/" target="_blank">https://owasp.org/www-project-web-security-testing-guide/</a>
+          </p>
+          <p>
+            Metodología completa para pruebas de seguridad de aplicaciones web, incluyendo testing 
+            de injection flaws, autenticación, autorización y más.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Sprints (Pruebas de seguridad en cada sprint)
+          </p>
+        </div>
+
+        <h2>Documentación de Frameworks Seguros</h2>
+
+        <div class="reference-item">
+          <h3>Hibernate ORM - Parameterized Queries</h3>
+          <p>
+            <strong>Fuente:</strong> Hibernate Documentation<br/>
+            <strong>URL:</strong> <a href="https://hibernate.org/orm/" target="_blank">https://hibernate.org/orm/</a>
+          </p>
+          <p>
+            Framework ORM que previene SQL Injection mediante queries parametrizadas automáticas. 
+            Separa datos de código SQL de manera inherente.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Análisis y Soluciones (Solución 4: ORM)
+          </p>
+        </div>
+
+        <h2>Herramientas de Testing Automatizado</h2>
+
+        <div class="reference-item">
+          <h3>SonarQube: Static Application Security Testing</h3>
+          <p>
+            <strong>Fuente:</strong> SonarSource<br/>
+            <strong>URL:</strong> <a href="https://www.sonarqube.org/" target="_blank">https://www.sonarqube.org/</a>
+          </p>
+          <p>
+            Herramienta SAST que detecta vulnerabilidades de seguridad, bugs y code smells 
+            durante el desarrollo, apoyando Shift Left Security.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Sprints (Herramientas automáticas en CI/CD)
+          </p>
+        </div>
+
+        <div class="reference-item">
+          <h3>OWASP Dependency-Check</h3>
+          <p>
+            <strong>Fuente:</strong> OWASP<br/>
+            <strong>URL:</strong> <a href="https://owasp.org/www-project-dependency-check/" target="_blank">https://owasp.org/www-project-dependency-check/</a>
+          </p>
+          <p>
+            Herramienta que detecta dependencias conocidas con vulnerabilidades publicadas. 
+            Se integra en pipelines CI/CD para Shift Left Security.
+          </p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            <em>Citado en:</em> Sprints (Herramientas automáticas en CI/CD)
+          </p>
+        </div>
+
+        <h2>Cómo Citar Este Blog</h2>
+        <p>
+          Si usas contenido de este blog en trabajos académicos o profesionales, 
+          puedes citarlo así:
+        </p>
+        <pre class="code-block small">Grupo 5. (2025). Shift Left Security: Seguridad desde el inicio del desarrollo. 
+Blog de Seguridad en el Desarrollo de Software. 
+Disponible en: c:\Users\CarvaNic\Downloads\files\
+Consultado: [fecha]</pre>
+
+      </section>
+    </article>
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Grupo 5 · Seguridad en el Desarrollo de Software</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

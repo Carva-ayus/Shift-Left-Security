@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Problema: SQL Injection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Shift Left</a>
+      <ul class="nav-menu">
+        <li><a href="concepto.html">Concepto</a></li>
+        <li><a href="problema.html" class="active">Problema</a></li>
+        <li><a href="sprints.html">Sprints</a></li>
+        <li><a href="laboratorio.html">Laboratorio</a></li>
+        <li><a href="analisis.html">Soluciones</a></li>
+        <li><a href="referencias.html">Referencias</a></li>
+        <li><a href="sobre-nosotros.html">Autores</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── CONTENIDO ─────────────────────────── -->
+  <main class="container">
+    <article class="post">
+      <header class="post-header">
+        <h1>El Problema: SQL Injection</h1>
+        <p class="post-intro">
+          SQL Injection es una de las vulnerabilidades más críticas y comunes en aplicaciones web. 
+          En 2021, clasificada como <strong>A03:2021</strong> en el 
+          <cite>OWASP Top 10 2021</cite>. Afecta a sistemas de todo el mundo.
+        </p>
+      </header>
+
+      <section class="post-content">
+        
+        <h2>¿Qué es SQL Injection?</h2>
+        <p>
+          SQL Injection ocurre cuando un atacante inserta código SQL malicioso a través de un campo de entrada, 
+          sin que el programa lo valide o lo trate como datos. El servidor interpreta el código malicioso 
+          como instrucciones SQL legítimas.
+        </p>
+
+        <h2>Código Vulnerable</h2>
+        <pre class="code-block"><span class="keyword">String</span> estudiante = request.getParameter(<span class="string">"id"</span>);
+
+ResultSet rs = db.executeQuery(
+  <span class="string">"SELECT * FROM notas WHERE estudiante="</span> + 
+  estudiante  <span class="danger">// ← INYECCIÓN SQL</span>
+);
+
+response.getWriter().println(rs.toString());</pre>
+
+        <h2>Cómo Funciona el Ataque</h2>
+        
+        <div class="attack-step">
+          <h3>Paso 1: Input Sin Validar</h3>
+          <p>
+            El servidor recibe el parámetro <code>id</code> directamente sin verificar su contenido. 
+            Cualquier string es aceptado.
+          </p>
+          <pre class="code-block small">GET /api/notas?id=<span class="danger">1 OR 1=1</span></pre>
+        </div>
+
+        <div class="attack-step">
+          <h3>Paso 2: Concatenación Directa</h3>
+          <p>
+            El parámetro se concatena directamente en la consulta SQL. La aplicación no lo trata como 
+            dato, sino como código.
+          </p>
+          <pre class="code-block small">SELECT * FROM notas WHERE estudiante=<span class="danger">1 OR 1=1</span></pre>
+        </div>
+
+        <div class="attack-step">
+          <h3>Paso 3: Ejecución Maliciosa</h3>
+          <p>
+            La base de datos ejecuta la consulta modificada. 
+            "OR 1=1" siempre es verdadero, devolviendo TODOS los registros.
+          </p>
+          <pre class="code-block small"><span class="danger">Resultado: Se exponen TODAS las notas de TODOS los estudiantes</span></pre>
+        </div>
+
+        <h2>Payloads Comunes</h2>
+        
+        <div class="payload">
+          <h4>1. Eludir Autenticación</h4>
+          <pre class="code-block small">usuario: <span class="danger">admin' --</span>
+contraseña: <span class="danger">cualquier cosa</span></pre>
+          <p>La consulta se convierte en: <code>SELECT * FROM usuarios WHERE user='admin'--'</code></p>
+          <p>El <code>--</code> comenta el resto, permitiendo acceso sin contraseña.</p>
+        </div>
+
+        <div class="payload">
+          <h4>2. Extraer Datos Sensibles</h4>
+          <pre class="code-block small">id=<span class="danger">1 UNION SELECT usuario,password,NULL FROM administradores--</span></pre>
+          <p>Obtiene credenciales de tabla diferente, acceso a datos confidenciales.</p>
+        </div>
+
+        <div class="payload">
+          <h4>3. Modificar o Eliminar Datos</h4>
+          <pre class="code-block small">id=<span class="danger">1; DROP TABLE notas; --</span></pre>
+          <p>Ejecuta múltiples comandos: primero el SELECT, luego elimina toda la tabla.</p>
+        </div>
+
+        <div class="payload">
+          <h4>4. Elevación de Privilegios</h4>
+          <pre class="code-block small">id=<span class="danger">1; UPDATE usuarios SET role='admin' WHERE id=1; --</span></pre>
+          <p>Transforma un usuario normal en administrador del sistema.</p>
+        </div>
+
+        <h2>Impacto Real</h2>
+        <ul class="impact-list">
+          <li><strong>Pérdida de confidencialidad:</strong> Acceso a datos personales, contraseñas, información médica</li>
+          <li><strong>Pérdida de integridad:</strong> Modificación de registros, eliminación de datos</li>
+          <li><strong>Pérdida de disponibilidad:</strong> Borrado de tablas, corrupción de base de datos</li>
+          <li><strong>Acceso no autorizado:</strong> Compromiso total del servidor</li>
+          <li><strong>Daño a la reputación:</strong> Pérdida de confianza de usuarios</li>
+        </ul>
+
+        <h2>Por Qué Sigue Siendo Crítica</h2>
+        <p>
+          A pesar de llevar más de 20 años conocida, SQL Injection sigue siendo crítica porque:
+        </p>
+        <ul>
+          <li>Muchos desarrolladores aún concatenan SQL manualmente</li>
+          <li>La validación de entrada es a menudo incompleta</li>
+          <li>No se usan prepared statements</li>
+          <li>Herramientas automáticas la detectan fácilmente, pero no siempre se usan</li>
+        </ul>
+
+        <p style="margin-top: 1.5rem; padding: 1rem; background-color: var(--accent-light); border-radius: 6px; border-left: 4px solid var(--danger);">
+          <strong>Referencia:</strong> El <cite>OWASP Top 10 2021 - A03:2021 Injection</cite> continúa 
+          siendo la tercera vulnerabilidad más crítica en aplicaciones web, subiendo en prevalencia desde 2017.
+        </p>
+
+        <h2>Próximo Paso</h2>
+        <p>
+          Ahora es el momento de ver cómo ocurre en tiempo real. 
+          <a href="laboratorio.html">Ve al Laboratorio Interactivo →</a>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <!-- ── NAVEGACIÓN ENTRE POSTS ─────────────────────────── -->
+  <nav class="post-nav">
+    <div class="container">
+      <a href="concepto.html" class="nav-link-back">← Anterior: Concepto</a>
+      <a href="sprints.html" class="nav-link-next">Siguiente: Sprints →</a>
+    </div>
+  </nav>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Grupo 5 · Seguridad en el Desarrollo de Software</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

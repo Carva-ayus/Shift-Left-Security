@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprints Ágiles y Seguridad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Shift Left</a>
+      <ul class="nav-menu">
+        <li><a href="concepto.html">Concepto</a></li>
+        <li><a href="problema.html">Problema</a></li>
+        <li><a href="sprints.html" class="active">Sprints</a></li>
+        <li><a href="laboratorio.html">Laboratorio</a></li>
+        <li><a href="analisis.html">Soluciones</a></li>
+        <li><a href="referencias.html">Referencias</a></li>
+        <li><a href="sobre-nosotros.html">Autores</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── CONTENIDO ─────────────────────────── -->
+  <main class="container">
+    <article class="post">
+      <header class="post-header">
+        <h1>Sprints Ágiles y Seguridad</h1>
+        <p class="post-intro">
+          Cómo integrar actividades de seguridad en cada sprint de desarrollo ágil, 
+          aplicando el concepto de Shift Left Security en la metodología Scrum.
+        </p>
+      </header>
+
+      <section class="post-content">
+        
+        <h2>Seguridad en el Ciclo Ágil</h2>
+        <p>
+          Los sprints ágiles son ciclos cortos (típicamente de 1-2 semanas) donde se construye, 
+          prueba y entrega software. Shift Left Security significa integrar seguridad en CADA 
+          uno de estos sprints, no esperar al final.
+        </p>
+        <p style="margin: 1.5rem 0; padding: 1rem; background-color: var(--bg-secondary); border-left: 4px solid var(--info); border-radius: 6px;">
+          <strong>Referencia:</strong> <cite>Agile Security Best Practices - OWASP DevSecOps</cite> 
+          recomienda integrar controles de seguridad en cada iteración del desarrollo ágil.
+        </p>
+
+        <h2>Modelo: Seguridad por Sprint</h2>
+        
+        <div class="sprint-table">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background-color: var(--bg-secondary); border-bottom: 2px solid var(--accent);">
+                <th style="padding: 1rem; text-align: left; border-right: 1px solid var(--border);">Sprint</th>
+                <th style="padding: 1rem; text-align: left; border-right: 1px solid var(--border);">Actividad</th>
+                <th style="padding: 1rem; text-align: left;">Actividades de Seguridad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem; border-right: 1px solid var(--border); font-weight: 600; color: var(--accent);">Sprint 1</td>
+                <td style="padding: 1rem; border-right: 1px solid var(--border);">Diseño de Login</td>
+                <td style="padding: 1rem;">
+                  ✓ Validación de entrada<br/>
+                  ✓ Autenticación segura<br/>
+                  ✓ Hashing de contraseñas
+                </td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem; border-right: 1px solid var(--border); font-weight: 600; color: var(--accent);">Sprint 2</td>
+                <td style="padding: 1rem; border-right: 1px solid var(--border);">CRUD de Usuarios</td>
+                <td style="padding: 1rem;">
+                  ✓ SQL Injection prevention<br/>
+                  ✓ Access Control (RBAC)<br/>
+                  ✓ Input validation
+                </td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem; border-right: 1px solid var(--border); font-weight: 600; color: var(--accent);">Sprint 3</td>
+                <td style="padding: 1rem; border-right: 1px solid var(--border);">Gestión de Datos</td>
+                <td style="padding: 1rem;">
+                  ✓ Encriptación en tránsito<br/>
+                  ✓ Validación de permisos<br/>
+                  ✓ Rate limiting
+                </td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem; border-right: 1px solid var(--border); font-weight: 600; color: var(--accent);">Sprint N</td>
+                <td style="padding: 1rem; border-right: 1px solid var(--border);">Cada Feature</td>
+                <td style="padding: 1rem;">
+                  ✓ Code review de seguridad<br/>
+                  ✓ SAST automation<br/>
+                  ✓ Security testing
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Actividades de Seguridad por Sprint</h2>
+        
+        <div class="principle">
+          <h3>Planificación (Inicio del Sprint)</h3>
+          <p>
+            Antes de comenzar a codificar, identifica riesgos de seguridad de la feature. 
+            ¿Qué datos maneja? ¿Quién puede acceder? ¿Hay entrada de usuarios?
+          </p>
+          <pre class="code-block small"><span class="comment">// Preguntas de seguridad en la planificación:</span>
+- ¿Qué datos sensibles maneja esta feature?
+- ¿Hay validación necesaria?
+- ¿Cuáles son los OWASP Top 10 aplicables?
+- ¿Se requiere autenticación/autorización?</pre>
+        </div>
+
+        <div class="principle">
+          <h3>Desarrollo (Durante el Sprint)</h3>
+          <p>
+            Mientras codificas, aplica prácticas seguras: Prepared Statements, 
+            validación de entrada, manejo seguro de errores.
+          </p>
+          <pre class="code-block small"><span class="comment">// Código seguro desde el inicio:</span>
+<span class="keyword">String</span> query = <span class="string">"SELECT * FROM users WHERE id = ?"</span>;
+PreparedStatement pstmt = db.prepareStatement(query);
+pstmt.setInt(<span class="number">1</span>, userId);
+<span class="success">// ✓ Seguro contra SQL Injection</span></pre>
+        </div>
+
+        <div class="principle">
+          <h3>Code Review (Revisión de Código)</h3>
+          <p>
+            Revisa el código de tu compañero. Busca vulnerabilidades comunes: 
+            concatenación SQL, falta de validación, hardcoding de secretos.
+          </p>
+          <pre class="code-block small"><span class="danger">// ❌ NO hacer esto:</span>
+String query = <span class="string">"SELECT * FROM users WHERE id="</span> + userId;
+<span class="comment">// Es vulnerable a SQL Injection</span>
+
+<span class="success">// ✓ Hacer esto:</span>
+String query = <span class="string">"SELECT * FROM users WHERE id = ?"</span>;
+pstmt.setInt(<span class="number">1</span>, userId);</pre>
+        </div>
+
+        <div class="principle">
+          <h3>Testing (Pruebas de Seguridad)</h3>
+          <p>
+            Ejecuta herramientas automáticas (SAST) en el pipeline CI/CD. 
+            También realiza pruebas manuales específicas de seguridad.
+          </p>
+          <pre class="code-block small"><span class="comment">// Herramientas automáticas en CI/CD:</span>
+- SonarQube: Detecta vulnerabilidades en código
+- Checkmarx: Static Application Security Testing (SAST)
+- OWASP Dependency-Check: Librerías vulnerables
+- Snyk: Monitoreo de dependencias</pre>
+        </div>
+
+        <div class="principle">
+          <h3>Cierre del Sprint (Retrospectiva de Seguridad)</h3>
+          <p>
+            En la retrospectiva, discutan qué vulnerabilidades se encontraron, 
+            cómo se evitarán en el futuro, y qué mejoró.
+          </p>
+          <pre class="code-block small"><span class="comment">// Preguntas en retrospectiva:</span>
+- ¿Se encontraron vulnerabilidades?
+- ¿Cómo se habrían prevenido en el diseño?
+- ¿El código review fue efectivo?
+- ¿Se necesita capacitación?</pre>
+        </div>
+
+        <h2>Ejemplo: Sprint 1 - Login Seguro</h2>
+        
+        <div class="attack-step">
+          <h3>Planificación</h3>
+          <ul>
+            <li>Feature: Implementar autenticación de usuario</li>
+            <li>Riesgos: SQL Injection, brute force, contraseñas débiles</li>
+            <li>Controles: Validación, prepared statements, hashing</li>
+          </ul>
+        </div>
+
+        <div class="attack-step">
+          <h3>Desarrollo</h3>
+          <pre class="code-block small"><span class="keyword">String</span> username = request.getParameter(<span class="string">"user"</span>);
+<span class="keyword">String</span> password = request.getParameter(<span class="string">"pass"</span>);
+
+<span class="comment">// 1. Validar entrada</span>
+<span class="keyword">if</span> (!username.matches(<span class="string">"^[a-zA-Z0-9_]+$"</span>)) {
+    response.sendError(<span class="number">400</span>, <span class="string">"Usuario inválido"</span>);
+    <span class="keyword">return</span>;
+}
+
+<span class="comment">// 2. Prepared statement (SEGURO)</span>
+String query = <span class="string">"SELECT * FROM users WHERE username = ?"</span>;
+PreparedStatement pstmt = db.prepareStatement(query);
+pstmt.setString(<span class="number">1</span>, username);
+ResultSet rs = pstmt.executeQuery();
+
+<span class="comment">// 3. Comparar contraseñas con hash (SEGURO)</span>
+<span class="keyword">if</span> (rs.next()) {
+    String hashedPassword = rs.getString(<span class="string">"password"</span>);
+    <span class="keyword">if</span> (BCrypt.checkpw(password, hashedPassword)) {
+        session.setAttribute(<span class="string">"user"</span>, username);
+        response.sendRedirect(<span class="string">"dashboard.jsp"</span>);
+    }
+}</pre>
+        </div>
+
+        <div class="attack-step">
+          <h3>Code Review</h3>
+          <ul>
+            <li>✓ Se valida entrada</li>
+            <li>✓ Se usa prepared statement</li>
+            <li>✓ Se hashea la contraseña</li>
+            <li>✓ Se maneja el error apropiadamente</li>
+          </ul>
+        </div>
+
+        <div class="attack-step">
+          <h3>Testing</h3>
+          <pre class="code-block small"><span class="comment">// Pruebas de seguridad:</span>
+1. SQL Injection: admin' --
+   Resultado: ✓ Validación rechaza caracteres especiales
+
+2. Brute Force: Múltiples intentos fallidos
+   Resultado: ✓ Rate limiting activa después de 5 intentos
+
+3. Contraseña débil: "123"
+   Resultado: ✓ Sistema requiere mínimo 8 caracteres
+
+4. Tokens de sesión: Verificar rotación
+   Resultado: ✓ Token se renueva en cada login</pre>
+        </div>
+
+        <h2>Beneficios de Integrar Seguridad en Sprints</h2>
+        
+        <ul class="impact-list">
+          <li><strong>Costo:</strong> Mucho más barato arreglar en desarrollo que en producción</li>
+          <li><strong>Tiempo:</strong> No hay sorpresas de seguridad en el último momento</li>
+          <li><strong>Calidad:</strong> El código es inherentemente seguro, no "segurizado" después</li>
+          <li><strong>Equipo:</strong> Los desarrolladores aprenden buenas prácticas continuamente</li>
+          <li><strong>Confianza:</strong> El cliente sabe que la seguridad es una prioridad</li>
+        </ul>
+
+        <h2>Próximo Paso</h2>
+        <p>
+          Ahora que sabes cómo integrar seguridad en sprints, veamos el laboratorio 
+          interactivo con un ejemplo real de vulnerabilidad SQL Injection.
+          <a href="laboratorio.html">Ve al Laboratorio →</a>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <!-- ── NAVEGACIÓN ENTRE POSTS ─────────────────────────── -->
+  <nav class="post-nav">
+    <div class="container">
+      <a href="problema.html" class="nav-link-back">← Anterior: El Problema</a>
+      <a href="laboratorio.html" class="nav-link-next">Siguiente: Laboratorio →</a>
+    </div>
+  </nav>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Grupo 5 · Seguridad en el Desarrollo de Software</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
